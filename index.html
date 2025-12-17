@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>That's Not My Neighbor - Imposztor Vadász</title>
+    <link rel="icon" type="image/png"
+        href="https://frankodiszkont.hu/image/cache/catalog/1termekek/coccolino%201,8l%20blue-1000x1000.png">
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&family=Creepster&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="start-screen" class="screen">
+        <div class="title-container">
+            <h1 class="game-title">THAT'S NOT MY<br>NEIGHBOR</h1>
+            <p class="subtitle">D.D.D. - Doppelganger Detection Department</p>
+            <p class="year">1955</p>
+        </div>
+        <button id="start-btn" class="main-btn">MUNKAKEZDÉS</button>
+        <div class="instructions">
+            <p>Te vagy az új portás. A feladatod egyszerű:</p>
+            <p>Ellenőrizd a belépők igazolványait és szűrd ki az <span class="danger">IMPOSZTOROKAT</span>.</p>
+            <p>Vigyázz! Ha beengedsz egy doppelgangert AKKOR Kakó, kalap kabát</p>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen hidden">
+        <div class="office-container">
+            <div class="wall-background">
+                <!-- Left Wall Elements -->
+                <div class="wall-element calendar">
+                    <div class="calendar-header">1955</div>
+                    <div class="calendar-grid">
+                        <span>X</span><span>X</span><span>X</span><span>X</span>
+                        <span>X</span><span>X</span><span>X</span><span>X</span>
+                        <span>X</span><span>X</span><span>X</span><span>X</span>
+                        <span>X</span><span>X</span><span>15</span><span>16</span>
+                    </div>
+                </div>
+
+                <div class="wall-element ddd-note">
+                    <span>3312</span>
+                    <span>D.D.D.</span>
+                </div>
+
+                <div class="wall-element photo-strip">
+                    <div class="photo-slot">👤</div>
+                    <div class="photo-slot">👤</div>
+                    <div class="photo-slot">👤</div>
+                    <div class="photo-slot">👤</div>
+                    <div class="photo-slot">👤</div>
+                    <div class="photo-slot">👤</div>
+                </div>
+
+                <div class="wall-element big-red-button"></div>
+
+                <div class="wall-element danger-box">
+                    <div class="danger-label">! DANGER</div>
+                    <div class="danger-btn"></div>
+                </div>
+
+                <!-- Right Wall Elements -->
+                <div class="wall-element file-folders">
+                    <div class="folder">1° Floor</div>
+                    <div class="folder">2° Floor</div>
+                    <div class="folder">3° Floor</div>
+                </div>
+
+                <div class="wall-element pause-sign">
+                    Pause ||
+                </div>
+            </div>
+
+            <div class="main-workspace">
+                <div class="window-section">
+                    <div class="window-frame">
+                        <div class="window-glass">
+                            <div class="window-cracks"></div>
+                            <div id="visitor-container">
+                                <img id="visitor-image" class="zoomable" src="" alt="Látogató">
+                                <div id="visitor-speech" class="speech-bubble"></div>
+                                <div id="question-buttons" class="question-buttons hidden">
+                                    <button class="question-btn" data-question="name">👤 Neve?</button>
+                                    <button class="question-btn" data-question="apartment">🏠 Lakás?</button>
+                                    <button class="question-btn" data-question="job">💼 Munkahely?</button>
+                                    <button class="question-btn" data-question="birth">📅 Született?</button>
+                                    <button class="question-btn" data-question="origin">🌍 Származás?</button>
+                                </div>
+                            </div>
+                            <div id="no-visitor" class="no-visitor">
+                                <p>Várakozás...</p>
+                                <button id="next-visitor-btn" class="action-btn">KÖVETKEZŐ</button>
+                            </div>
+                        </div>
+                        <div class="speaker-grill"></div>
+                    </div>
+                </div>
+
+                <div class="desk-section">
+                    <div class="desk-surface">
+                        <!-- Left Desk Items -->
+                        <div class="desk-item phone">
+                            <div class="phone-handset"></div>
+                            <div class="phone-base">
+                                <div class="dial-plate">
+                                    <div class="dial-center">Go Back</div>
+                                    <div class="dial-numbers">1 2 3 4 5 6 7 8 9 0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Center Desk Items (Documents) -->
+                        <div class="desk-item documents-area">
+                            <div class="panel-section documents">
+                                <div id="visitor-id" class="id-card hidden">
+                                    <div class="id-header">SZEMÉLYI IGAZOLVÁNY</div>
+                                    <div class="id-photo">
+                                        <img id="id-photo-img" class="zoomable" src="" alt="Igazolvány fotó">
+                                    </div>
+                                    <div class="id-details">
+                                        <p><strong>Név:</strong> <span id="id-name"></span></p>
+                                        <p><strong>Lakás:</strong> <span id="id-apartment"></span></p>
+                                        <p><strong>Foglalkozás:</strong> <span id="id-job"></span></p>
+                                        <p><strong>Születési év:</strong> <span id="id-birth"></span></p>
+                                        <p><strong>Származás:</strong> <span id="id-origin"></span></p>
+                                    </div>
+                                    <div id="id-stamp" class="id-stamp">D.D.D. JÓVÁHAGYOTT</div>
+                                </div>
+                                <p id="no-document" class="no-doc">Nincs dokumentum</p>
+                                <button id="ask-id-btn" class="action-btn small-btn" disabled>IGAZOLVÁNYT KÉREK</button>
+                            </div>
+                        </div>
+
+                        <!-- Right Desk Items -->
+                        <div class="desk-item checklist-area">
+                            <div class="panel-section database">
+                                <h3>📋 LAKÓK</h3>
+                                <div id="resident-list" class="resident-list"></div>
+                            </div>
+                        </div>
+
+                        <div class="desk-item door-controls">
+                            <div class="control-box">
+                                <button id="approve-btn" class="door-btn unlock" disabled>🔓</button>
+                                <button id="deny-btn" class="door-btn lock" disabled>🔒</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-overlay">
+                <div class="day-info">
+                    <span id="day-number">1. NAP</span>
+                    <span id="time">08:00</span>
+                </div>
+                <div class="score-info">
+                    <span>Helyes: <span id="correct-count">0</span></span>
+                    <span>Hibás: <span id="wrong-count">0</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameover-screen" class="screen hidden">
+        <div class="gameover-content">
+            <h1 id="gameover-title">GAME OVER</h1>
+            <div id="gameover-message"></div>
+            <div class="final-stats">
+                <p>Beengedett lakók: <span id="final-correct">0</span></p>
+                <p>Elfogott imposzterek: <span id="final-caught">0</span></p>
+                <p>Beengedett imposzterek: <span id="final-imposters">0</span></p>
+                <p>Hibás riasztások: <span id="final-false">0</span></p>
+            </div>
+            <button id="restart-btn" class="main-btn">ÚJRAKEZDÉS</button>
+        </div>
+    </div>
+
+    <div id="jumpscare" class="jumpscare hidden">
+        <img id="jumpscare-img" src="" alt="">
+    </div>
+
+    <div id="lightbox" class="lightbox hidden">
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Nagyított kép">
+            <button id="lightbox-close" class="lightbox-close">✕</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
